@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b0f14">
+<title>巷陌航线</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= 主菜单 ================= -->
+  <section id="menu" class="screen active">
+    <div class="menu-inner">
+      <header class="brand">
+        <h1>巷陌航线</h1>
+        <p class="tagline">从码头铺一张航路网，把商铺接进来</p>
+      </header>
+      <div class="level-grid" id="levelGrid"></div>
+      <div class="inventory" id="inventory"></div>
+      <div id="arenaEntry" class="arena-entry"></div>
+      <p class="menu-hint" id="menuHint">点击关卡开始　·　<button class="link-btn" id="btnCodex">道具图鉴</button></p>
+    </div>
+  </section>
+
+  <!-- ================= 游戏 ================= -->
+  <section id="game" class="screen">
+    <header id="topbar">
+      <button class="icon-btn" id="btnBack" title="返回">‹</button>
+      <div class="lv-id"><span id="lvNo">第 1 关</span><b id="lvName"></b></div>
+      <div class="spacer"></div>
+      <div id="layerSwitch" class="seg hidden"></div>
+      <span id="lvBadge" class="badge normal">常规关</span>
+      <button class="icon-btn" id="btnHelp" title="玩法说明">?</button>
+    </header>
+    <div id="lvSub" class="lv-sub"></div>
+
+    <div id="stage">
+      <div id="boardWrap"><canvas id="board"></canvas></div>
+      <aside id="panel">
+        <div class="pblock item-block hidden" id="itemBlock">
+          <h3>已装备</h3>
+          <div id="itemInfo" class="item-info"></div>
+        </div>
+        <div class="pblock">
+          <h3>商铺</h3>
+          <div id="shopList" class="shop-list"></div>
+        </div>
+        <div class="pblock" id="ticketBlock">
+          <h3>返工券</h3>
+          <div id="ticketRow" class="tickets"></div>
+          <p class="tiny" id="ticketNote"></p>
+        </div>
+        <div class="pblock legend-block">
+          <h3>图例</h3>
+          <div id="legend" class="legend"></div>
+        </div>
+      </aside>
+    </div>
+
+    <footer id="hud">
+      <div class="meters">
+        <div class="meter">
+          <div class="mhead"><span>得分</span><b><span id="scoreVal">0</span><i>/</i><span id="targetVal">0</span></b></div>
+          <div class="bar score"><i id="scoreBar"></i>
+            <em class="mk" id="mkPass"></em><em class="mk" id="mkTwo"></em><em class="mk" id="mkThree"></em>
+          </div>
+          <div class="mbreak" id="scoreParts"></div>
+        </div>
+        <div class="meter">
+          <div class="mhead"><span>航材</span><b><span id="budgetVal">0</span><i>/</i><span id="budgetMax">0</span></b></div>
+          <div class="bar budget"><i id="budgetBar"></i></div>
+        </div>
+      </div>
+      <div class="actions">
+        <button data-act="undo"><span>撤销</span><kbd>Z</kbd></button>
+        <button data-act="hint"><span>提示</span><kbd>H</kbd></button>
+        <button data-act="restart"><span>重开</span><kbd>R</kbd></button>
+        <button data-act="settle" class="primary"><span>结算</span><kbd>⏎</kbd></button>
+      </div>
+    </footer>
+  </section>
+
+  <div id="overlay" class="overlay hidden"></div>
+  <div id="codex" class="overlay hidden"></div>
+  <div id="toast" class="toast"></div>
+</div>
+
+<script>
+  window.__jsErrors = [];
+  window.addEventListener('error', function (e) {
+    window.__jsErrors.push((e.message || 'error') + ' @ ' + (e.filename || '').split('/').pop() + ':' + e.lineno);
+  });
+</script>
+<script src="js/core.js"></script>
+<script src="js/render.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/items.js"></script>
+<script src="tools/solve.js"></script>
+<script src="js/arena.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

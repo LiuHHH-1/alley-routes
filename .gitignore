@@ -1,0 +1,15 @@
+# 开发用的临时脚本（截图、单关调试），不进仓库
+_dev/
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# 日志
+*.log
+
+# 依赖（本项目没有，防止以后误提交）
+node_modules/
